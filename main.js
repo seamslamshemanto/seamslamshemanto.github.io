@@ -409,23 +409,21 @@
     });
   }
 
-  // ---------- Deep-Space Starfield & Constellation Canvas ----------
+  // ---------- Interactive Particle Constellation Canvas ----------
   const canvas = document.getElementById('bgCanvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     const mouse = { x: -9999, y: -9999 };
-    const COUNT = Math.min(width < 720 ? 45 : 90, Math.floor((width * height) / 15000));
+    const COUNT = Math.min(60, Math.floor((width * height) / 24000));
 
     const particles = Array.from({ length: COUNT }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.8 + 0.7,
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.015 + Math.random() * 0.02,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.7 + 1,
       orange: i % 6 === 0
     }));
 
@@ -445,7 +443,6 @@
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.phase += p.speed;
         if (p.x < 0 || p.x > width) p.vx *= -1;
         if (p.y < 0 || p.y > height) p.vy *= -1;
 
@@ -453,27 +450,24 @@
         const dym = p.y - mouse.y;
         const dm = Math.hypot(dxm, dym);
         if (dm < 120 && dm > 0) {
-          p.x += (dxm / dm) * 0.55;
-          p.y += (dym / dm) * 0.55;
+          p.x += (dxm / dm) * 0.75;
+          p.y += (dym / dm) * 0.75;
         }
 
-        const twinkle = 0.45 + 0.55 * Math.abs(Math.sin(p.phase));
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.orange
-          ? `rgba(249, 115, 22, ${twinkle * 0.9})`
-          : `rgba(147, 197, 253, ${twinkle * 0.85})`;
+        ctx.fillStyle = p.orange ? 'rgba(249, 115, 22, 0.72)' : 'rgba(59, 130, 246, 0.6)';
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 125) {
+          if (dist < 130) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 125) * 0.24})`;
-            ctx.lineWidth = 0.75;
+            ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 130) * 0.2})`;
+            ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }

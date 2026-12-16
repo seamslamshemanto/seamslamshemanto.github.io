@@ -17,6 +17,17 @@
 
   const PROJECTS = [
     {
+      id: 'polycompile',
+      title: 'PolyCompile — Compiler Studio',
+      category: ['c-cpp', 'java', 'javascript'],
+      lang: 'C · Java · JS',
+      year: '2026',
+      summary: 'Multi-phase compiler pipeline and interactive web studio supporting C, C++, and Java.',
+      tags: ['C', 'Flex/Bison', 'Java', 'JavaScript'],
+      details: 'Features a multi-phase compiler backend in C, Flex (lexer.l), and Bison/Yacc (parser.y) covering lexing, AST parsing, semantic analysis, symbol tables, three-address code (TAC), optimization, and code generation, paired with a Java HTTP server (CompilerServer.java) and a browser-based Compiler Studio UI.',
+      repo: 'https://github.com/seamslamshemanto/Compiler'
+    },
+    {
       id: 'minishell',
       title: 'POSIX MiniShell',
       category: 'c-cpp',
@@ -263,7 +274,9 @@
 
   // ---------- Projects Grid & Filter ----------
   function renderProjects(filter = 'all') {
-    const items = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+    const items = filter === 'all'
+      ? PROJECTS
+      : PROJECTS.filter((p) => (Array.isArray(p.category) ? p.category.includes(filter) : p.category === filter));
     projectsGrid.innerHTML = items
       .map(
         (p, idx) => `
@@ -315,6 +328,7 @@
       <div class="project-tags">
         ${project.tags.map((t) => `<span>${t}</span>`).join('')}
       </div>
+      ${project.repo ? `<div style="margin-top:20px;"><a href="${project.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:10px 18px; font-size:0.86rem;">View on GitHub →</a></div>` : ''}
     `;
     projectModal.classList.add('open');
   });

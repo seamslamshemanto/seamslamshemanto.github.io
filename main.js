@@ -25,7 +25,8 @@
       summary: 'Multi-phase compiler pipeline and interactive web studio supporting C, C++, and Java.',
       tags: ['C', 'Flex/Bison', 'Java', 'JavaScript'],
       details: 'Features a multi-phase compiler backend in C, Flex (lexer.l), and Bison/Yacc (parser.y) covering lexing, AST parsing, semantic analysis, symbol tables, three-address code (TAC), optimization, and code generation, paired with a Java HTTP server (CompilerServer.java) and a browser-based Compiler Studio UI.',
-      repo: 'https://github.com/seamslamshemanto/Compiler'
+      repo: 'https://github.com/seamslamshemanto/Compiler',
+      liveUrl: 'compiler/index.html'
     },
     {
       id: 'minishell',
@@ -294,8 +295,8 @@
             ${p.tags.map((t) => `<span>${t}</span>`).join('')}
           </div>
           <div class="project-actions-row">
-            <span class="project-link">View Details →</span>
-            ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="project-direct-link">Open Compiler →</a>` : ''}
+            <span class="project-link">${p.liveUrl ? 'Launch Compiler →' : 'View Details →'}</span>
+            ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="project-direct-link">GitHub →</a>` : ''}
           </div>
         </div>
       </article>
@@ -319,6 +320,10 @@
     if (!card) return;
     const project = PROJECTS.find((p) => p.id === card.dataset.id);
     if (!project) return;
+    if (project.liveUrl) {
+      window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
     projectModalBody.innerHTML = `
       <div class="project-top" style="padding-right:36px;">
         <span class="project-lang">${project.lang}</span>

@@ -357,8 +357,10 @@
     contactForm.reset();
   });
 
-  // ---------- Spotlight & 3D Tilt Cards ----------
+  // ---------- Spotlight & 3D Tilt Cards (Hover-capable devices) ----------
+  const canHover = window.matchMedia('(hover: hover)').matches;
   function bindInteractiveCards() {
+    if (!canHover) return;
     document.querySelectorAll('.spotlight-card').forEach((card) => {
       if (card.dataset.bound) return;
       card.dataset.bound = 'true';
@@ -386,17 +388,19 @@
   bindInteractiveCards();
 
   // ---------- Magnetic Buttons ----------
-  document.querySelectorAll('.magnetic').forEach((btn) => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
-      const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-      btn.style.transform = `translate(${x}px, ${y}px)`;
+  if (canHover) {
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
     });
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-    });
-  });
+  }
 
   // ---------- Interactive Particle Constellation Canvas ----------
   const canvas = document.getElementById('bgCanvas');
@@ -405,7 +409,7 @@
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     const mouse = { x: -9999, y: -9999 };
-    const COUNT = Math.min(60, Math.floor((width * height) / 24000));
+    const COUNT = Math.min(width < 720 ? 26 : 60, Math.floor((width * height) / 24000));
 
     const particles = Array.from({ length: COUNT }, (_, i) => ({
       x: Math.random() * width,

@@ -146,8 +146,8 @@
 
     navbar.classList.toggle('scrolled', scrollTop > 30);
 
-    if (glow1) glow1.style.translate = `0 ${scrollTop * 0.1}px`;
-    if (glow2) glow2.style.translate = `0 ${-scrollTop * 0.08}px`;
+    if (glow1) glow1.style.transform = `translate3d(0, ${scrollTop * 0.12}px, 0)`;
+    if (glow2) glow2.style.transform = `translate3d(0, ${-scrollTop * 0.08}px, 0)`;
 
     let currentId = '';
     sections.forEach((sec) => {
@@ -252,7 +252,7 @@
         });
       });
     },
-    { threshold: 0.06 }
+    { threshold: 0.15 }
   );
 
   document.querySelectorAll('.about-bento .about-card').forEach((card, i) => {
@@ -327,14 +327,7 @@
   renderProjects('all');
 
   // ---------- Resume Modal ----------
-  const mobileResumeBtn = document.getElementById('mobileResumeBtn');
   resumeBtn.addEventListener('click', () => resumeModal.classList.add('open'));
-  if (mobileResumeBtn) {
-    mobileResumeBtn.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      resumeModal.classList.add('open');
-    });
-  }
   closeResumeModal.addEventListener('click', () => resumeModal.classList.remove('open'));
   resumeModal.addEventListener('click', (e) => {
     if (e.target === resumeModal) resumeModal.classList.remove('open');
@@ -364,10 +357,8 @@
     contactForm.reset();
   });
 
-  // ---------- Spotlight & 3D Tilt Cards (Hover-capable devices) ----------
-  const canHover = window.matchMedia('(hover: hover)').matches;
+  // ---------- Spotlight & 3D Tilt Cards ----------
   function bindInteractiveCards() {
-    if (!canHover) return;
     document.querySelectorAll('.spotlight-card').forEach((card) => {
       if (card.dataset.bound) return;
       card.dataset.bound = 'true';
@@ -395,19 +386,17 @@
   bindInteractiveCards();
 
   // ---------- Magnetic Buttons ----------
-  if (canHover) {
-    document.querySelectorAll('.magnetic').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-        btn.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
+  document.querySelectorAll('.magnetic').forEach((btn) => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
     });
-  }
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
 
   // ---------- Interactive Particle Constellation Canvas ----------
   const canvas = document.getElementById('bgCanvas');

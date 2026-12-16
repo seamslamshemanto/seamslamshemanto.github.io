@@ -262,6 +262,10 @@ a {
   transform: translateY(-1px);
 }
 
+.mobile-cv-btn {
+  display: none;
+}
+
 .theme-toggle {
   width: 36px;
   height: 36px;
@@ -1396,6 +1400,17 @@ a {
     display: flex;
   }
 
+  .nav-actions .btn-nav-cv {
+    display: none;
+  }
+
+  .mobile-cv-btn {
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 14px;
+  }
+
   .mobile-menu-btn {
     display: flex;
   }
@@ -1480,15 +1495,8 @@ a {
 }
 
 @media (max-width: 480px) {
-  .brand-name {
-    max-width: 140px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .btn-nav-cv {
-    padding: 6px 10px;
-    font-size: 0.76rem;
+  .brand {
+    font-size: 0.9rem;
   }
 
   .hero-cta {

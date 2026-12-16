@@ -327,7 +327,14 @@
   renderProjects('all');
 
   // ---------- Resume Modal ----------
+  const mobileResumeBtn = document.getElementById('mobileResumeBtn');
   resumeBtn.addEventListener('click', () => resumeModal.classList.add('open'));
+  if (mobileResumeBtn) {
+    mobileResumeBtn.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      resumeModal.classList.add('open');
+    });
+  }
   closeResumeModal.addEventListener('click', () => resumeModal.classList.remove('open'));
   resumeModal.addEventListener('click', (e) => {
     if (e.target === resumeModal) resumeModal.classList.remove('open');

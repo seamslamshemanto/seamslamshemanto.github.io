@@ -252,7 +252,7 @@
         });
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.06 }
   );
 
   document.querySelectorAll('.about-bento .about-card').forEach((card, i) => {
@@ -456,18 +456,18 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.orange ? 'rgba(249, 115, 22, 0.72)' : 'rgba(59, 130, 246, 0.6)';
+        ctx.fillStyle = p.orange ? 'rgba(249, 115, 22, 0.85)' : 'rgba(59, 130, 246, 0.78)';
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 130) {
+          if (dist < 135) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 130) * 0.2})`;
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 135) * 0.3})`;
+            ctx.lineWidth = 0.9;
             ctx.stroke();
           }
         }

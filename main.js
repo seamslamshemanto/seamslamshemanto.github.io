@@ -293,7 +293,10 @@
           <div class="project-tags">
             ${p.tags.map((t) => `<span>${t}</span>`).join('')}
           </div>
-          <span class="project-link">View Details →</span>
+          <div class="project-actions-row">
+            <span class="project-link">View Details →</span>
+            ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="project-direct-link">Open Compiler →</a>` : ''}
+          </div>
         </div>
       </article>
     `
@@ -311,6 +314,7 @@
   });
 
   projectsGrid.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
     const card = e.target.closest('.project-card');
     if (!card) return;
     const project = PROJECTS.find((p) => p.id === card.dataset.id);

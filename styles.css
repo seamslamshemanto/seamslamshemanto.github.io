@@ -979,10 +979,35 @@ a {
   color: var(--text-muted);
 }
 
+.project-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .project-link {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--accent);
+}
+
+.project-direct-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(249, 115, 22, 0.14);
+  color: var(--accent);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.project-direct-link:hover {
+  background: rgba(249, 115, 22, 0.24);
+  transform: translateY(-1px);
 }
 
 /* Timeline */

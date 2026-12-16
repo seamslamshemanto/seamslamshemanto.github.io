@@ -146,8 +146,8 @@
 
     navbar.classList.toggle('scrolled', scrollTop > 30);
 
-    if (glow1) glow1.style.transform = `translate3d(0, ${scrollTop * 0.12}px, 0)`;
-    if (glow2) glow2.style.transform = `translate3d(0, ${-scrollTop * 0.08}px, 0)`;
+    if (glow1) glow1.style.translate = `0 ${scrollTop * 0.1}px`;
+    if (glow2) glow2.style.translate = `0 ${-scrollTop * 0.08}px`;
 
     let currentId = '';
     sections.forEach((sec) => {
@@ -416,15 +416,15 @@
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     const mouse = { x: -9999, y: -9999 };
-    const COUNT = Math.min(width < 720 ? 26 : 60, Math.floor((width * height) / 24000));
+    const COUNT = Math.min(width < 720 ? 36 : 75, Math.floor((width * height) / 18000));
 
     const particles = Array.from({ length: COUNT }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      r: Math.random() * 1.7 + 1,
-      orange: i % 6 === 0
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+      r: Math.random() * 2 + 1.3,
+      orange: i % 5 === 0
     }));
 
     window.addEventListener('resize', () => {
@@ -456,18 +456,27 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.orange ? 'rgba(249, 115, 22, 0.85)' : 'rgba(59, 130, 246, 0.78)';
+        ctx.fillStyle = p.orange ? 'rgba(249, 115, 22, 0.9)' : 'rgba(59, 130, 246, 0.85)';
         ctx.fill();
+
+        if (dm < 150) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(249, 115, 22, ${(1 - dm / 150) * 0.35})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
 
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 135) {
+          if (dist < 145) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 135) * 0.3})`;
-            ctx.lineWidth = 0.9;
+            ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 145) * 0.36})`;
+            ctx.lineWidth = 1;
             ctx.stroke();
           }
         }

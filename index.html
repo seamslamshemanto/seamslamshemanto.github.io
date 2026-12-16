@@ -1,0 +1,429 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seam Islam Shemanto | CSE Portfolio â€” Metropolitan University</title>
+  <meta name="description" content="Computer Science & Engineering Portfolio â€” C, C++, Java, Python, JavaScript | Metropolitan University" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Interactive Particle Canvas & Ambient Background -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Seam Islam Shemanto</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">Overview</a>
+        <a href="#skills">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-nav-cv" id="resumeBtn">Curriculum Vitae</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle Dark/Light Mode">
+          <span class="theme-icon" id="themeIcon">â˜€</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>B.Sc. in CSE â€” Metropolitan University</span>
+          </div>
+          <h1 class="hero-title">
+            Software Engineering,<br />
+            <span class="gradient-text">Systems</span> &amp; Modern Web.
+          </h1>
+          <p class="hero-subtitle">
+            I am <strong class="highlight-name">Seam Islam Shemanto</strong>, a Computer Science &amp; Engineering undergraduate at
+            <strong>Metropolitan University</strong>, focused on designing and building reliable software across
+            <strong>C</strong>, <strong>C++</strong>, <strong>Java</strong>, <strong>Python</strong>, and <strong>JavaScript</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary magnetic">
+              <span>View Selected Work</span>
+              <span class="btn-arrow">â†’</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary magnetic">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-value" data-count="5">0</span><span class="metric-plus">+</span>
+              <span class="metric-label">Core Languages</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value" data-count="350">0</span><span class="metric-plus">+</span>
+              <span class="metric-label">Problems Solved</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value" data-count="14">0</span><span class="metric-plus">+</span>
+              <span class="metric-label">Completed Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Engineering Profile Card -->
+        <div class="hero-profile reveal reveal-right">
+          <div class="profile-card glass-card spotlight-card tilt-card">
+            <div class="profile-header">
+              <div class="profile-identity">
+                <div class="profile-avatar-wrap">
+                  <img src="profile.jpg" alt="Seam Islam Shemanto" class="profile-avatar" />
+                </div>
+                <div>
+                  <span class="profile-eyebrow">ENGINEERING PROFILE</span>
+                  <h2 class="profile-name">Seam Islam Shemanto</h2>
+                  <p class="profile-role"><span class="type-target" data-text="Software & Systems Developer"></span></p>
+                </div>
+              </div>
+              <span class="availability-badge">Open to Roles</span>
+            </div>
+
+            <div class="profile-specs">
+              <div class="spec-row">
+                <span class="spec-label">Institution</span>
+                <span class="spec-value type-target" data-text="Metropolitan University"></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Degree</span>
+                <span class="spec-value type-target" data-text="B.Sc. in Computer Science & Engineering"></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Primary Stack</span>
+                <span class="spec-value type-target" data-text="C, C++, Java, Python, JavaScript"></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Core Focus</span>
+                <span class="spec-value type-target" data-text="Data Structures, Systems & Web Engineering"></span>
+              </div>
+            </div>
+
+            <div class="profile-footer" id="profileFooter">
+              <span class="lang-chip">C / C++</span>
+              <span class="lang-chip">Java</span>
+              <span class="lang-chip">Python</span>
+              <span class="lang-chip">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal reveal-left">
+          <span class="section-tag">01 Â· OVERVIEW</span>
+          <h2 class="section-title">Foundations in Systems &amp; Application Design</h2>
+          <p class="section-desc">
+            A balanced engineering approach combining low-level memory discipline with clean, maintainable software architecture.
+          </p>
+        </div>
+
+        <div class="about-bento">
+          <div class="about-card bento-wide glass-card spotlight-card reveal">
+            <span class="card-index">01</span>
+            <h3>Systems &amp; Memory Architecture</h3>
+            <p>
+              Grounded in <strong>C</strong> and <strong>C++</strong>, with a solid grasp of pointers, manual memory management,
+              process scheduling, and algorithmic complexity from first principles.
+            </p>
+          </div>
+          <div class="about-card glass-card spotlight-card reveal">
+            <span class="card-index">02</span>
+            <h3>Object-Oriented Design</h3>
+            <p>
+              Structuring modular, maintainable applications in <strong>Java</strong> using SOLID principles, design patterns,
+              and relational database integration.
+            </p>
+          </div>
+          <div class="about-card glass-card spotlight-card reveal">
+            <span class="card-index">03</span>
+            <h3>Automation &amp; Data</h3>
+            <p>
+              Utilizing <strong>Python</strong> for rapid prototyping, network analysis, scripting, and
+              data-driven problem solving.
+            </p>
+          </div>
+          <div class="about-card bento-wide glass-card spotlight-card reveal">
+            <span class="card-index">04</span>
+            <h3>Modern Web Engineering</h3>
+            <p>
+              Building responsive, accessible, and performant web interfaces with modern
+              <strong>JavaScript</strong>, asynchronous APIs, and clean component architecture.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Expertise -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal reveal-left">
+          <span class="section-tag">02 Â· TECHNICAL EXPERTISE</span>
+          <h2 class="section-title">Languages &amp; Core Computer Science</h2>
+        </div>
+
+        <div class="skills-layout">
+          <div class="skills-bars glass-card reveal">
+            <h3 class="panel-title">Programming Proficiency</h3>
+            <div class="skill-list" id="skillList">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <div class="cs-fundamentals glass-card reveal">
+            <h3 class="panel-title">Academic &amp; Engineering Domains</h3>
+            <div class="pill-cloud">
+              <span class="tech-pill">Data Structures &amp; Algorithms</span>
+              <span class="tech-pill">Object-Oriented Programming</span>
+              <span class="tech-pill">Operating Systems</span>
+              <span class="tech-pill">Computer Networks</span>
+              <span class="tech-pill">Database Management (SQL)</span>
+              <span class="tech-pill">Software Engineering</span>
+              <span class="tech-pill">Discrete Mathematics</span>
+              <span class="tech-pill">Git &amp; Linux Environment</span>
+              <span class="tech-pill">RESTful APIs</span>
+              <span class="tech-pill">Competitive Programming</span>
+            </div>
+
+            <div class="cp-box">
+              <div class="cp-header">
+                <span>Algorithmic Practice</span>
+                <span class="cp-badge">Consistent</span>
+              </div>
+              <div class="cp-stats">
+                <div class="cp-stat">
+                  <strong>C++17 / 20</strong>
+                  <span>Primary CP Language</span>
+                </div>
+                <div class="cp-stat">
+                  <strong>Graphs &amp; DP</strong>
+                  <span>Core Focus</span>
+                </div>
+                <div class="cp-stat">
+                  <strong>O(N log N)</strong>
+                  <span>Efficiency Standard</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal reveal-left">
+          <span class="section-tag">03 Â· SELECTED WORK</span>
+          <h2 class="section-title">Engineering Projects</h2>
+        </div>
+
+        <div class="filter-bar reveal" id="projectFilters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="c-cpp">C / C++</button>
+          <button class="filter-btn" data-filter="java">Java</button>
+          <button class="filter-btn" data-filter="python">Python</button>
+          <button class="filter-btn" data-filter="javascript">JavaScript</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Milestones -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal reveal-left">
+          <span class="section-tag">04 Â· EDUCATION</span>
+          <h2 class="section-title">Academic Background</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal reveal-left">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-top">
+                <span class="timeline-date">2023 â€” Present</span>
+                <span class="timeline-badge">Undergraduate</span>
+              </div>
+              <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+              <p class="timeline-org">Metropolitan University</p>
+              <p>
+                Completing core computer science coursework with laboratory implementations in systems programming,
+                object-oriented software design, relational databases, and computer networks.
+              </p>
+              <div class="course-tags">
+                <span>Structured Programming (C)</span>
+                <span>Data Structures (C++)</span>
+                <span>OOP (Java)</span>
+                <span>Algorithms</span>
+                <span>Operating Systems</span>
+                <span>Computer Networks</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal reveal-left">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-top">
+                <span class="timeline-date">Ongoing</span>
+                <span class="timeline-badge">Extracurricular</span>
+              </div>
+              <h3>Competitive Programming &amp; Technical Collaboration</h3>
+              <p class="timeline-org">Programming &amp; Problem Solving</p>
+              <p>
+                Practicing algorithmic problem solving in C++ and Python, participating in university programming
+                contests, and building practical web tools in JavaScript.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal reveal-left">
+          <span class="section-tag">05 Â· CONTACT</span>
+          <h2 class="section-title">Let's Connect</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info glass-card spotlight-card reveal reveal-left">
+            <h3>Direct Contact</h3>
+            <p>
+              Available for software engineering internships, collaborative CSE projects, and technical opportunities.
+            </p>
+            <div class="contact-links">
+              <div class="contact-row">
+                <span class="contact-label">Email</span>
+                <div class="copy-wrap">
+                  <code id="emailText">seammetro363@gmail.com</code>
+                  <button class="copy-btn" id="copyEmailBtn">Copy</button>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">University</span>
+                <span>Metropolitan University, Department of CSE</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Profiles</span>
+                <div class="social-pills">
+                  <a href="https://github.com/seamslamshemanto" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+                  <a href="https://codeforces.com" target="_blank" rel="noopener noreferrer" class="social-pill">Codeforces</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card spotlight-card reveal reveal-right" id="contactForm">
+            <div class="form-group">
+              <label for="senderName">Full Name</label>
+              <input type="text" id="senderName" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Email Address</label>
+              <input type="email" id="senderEmail" placeholder="name@domain.com" required />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" rows="4" placeholder="Share details about your project or opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Send Message â†’</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Â© 2026 Seam Islam Shemanto Â· B.Sc. in Computer Science &amp; Engineering, Metropolitan University</p>
+      <p class="footer-stack">C Â· C++ Â· Java Â· Python Â· JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-card glass-card" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeProjectModal" aria-label="Close modal">âœ•</button>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Resume Summary Modal -->
+  <div class="modal-backdrop" id="resumeModal" aria-hidden="true">
+    <div class="modal-card glass-card" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeResumeModal" aria-label="Close modal">âœ•</button>
+      <div class="resume-preview">
+        <div class="resume-header">
+          <div>
+            <h2>Seam Islam Shemanto</h2>
+            <p>B.Sc. in Computer Science &amp; Engineering â€” Metropolitan University</p>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">seammetro363@gmail.com Â· github.com/seamslamshemanto</p>
+          </div>
+          <span class="timeline-badge">CSE Undergraduate</span>
+        </div>
+        <hr class="divider" />
+        <h4>Technical Skills</h4>
+        <p><strong>Languages:</strong> C, C++, Java, Python, JavaScript (ES6+)</p>
+        <p><strong>Core CS:</strong> Data Structures, Algorithms, OOP, OS, DBMS, Computer Networks</p>
+        <p><strong>Tools:</strong> Git, Linux, VS Code, GCC/G++, Node.js, SQL</p>
+        <h4>Selected Projects</h4>
+        <ul>
+          <li><strong>POSIX MiniShell (C):</strong> Unix-like shell supporting pipes, redirection, and signal handling.</li>
+          <li><strong>GraphAlgo Benchmark (C++):</strong> High-speed pathfinding &amp; MST benchmark suite using STL.</li>
+          <li><strong>Academic Portal (Java):</strong> OOP-driven course, attendance, and CGPA management system.</li>
+          <li><strong>PacketLens CLI (Python):</strong> Packet inspection and traffic summary CLI tool.</li>
+          <li><strong>DevBoard Workspace (JavaScript):</strong> Interactive developer productivity &amp; Kanban dashboard.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+

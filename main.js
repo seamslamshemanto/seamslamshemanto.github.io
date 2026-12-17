@@ -17,6 +17,19 @@
 
   const PROJECTS = [
     {
+      id: 'lifeos',
+      title: 'LIFEOS — AI Personal Life OS',
+      category: ['javascript'],
+      lang: 'TS · React · NestJS',
+      year: '2026',
+      summary: 'Full-stack AI-powered personal life operating system for tasks, calendar, finance, habits, health, notes, and goals.',
+      tags: ['TypeScript', 'React', 'NestJS', 'PostgreSQL', 'Expo'],
+      details: 'Built as a pnpm + Turborepo monorepo with a React/Vite/Tailwind/Framer Motion web app, NestJS + Prisma + PostgreSQL backend, Socket.IO real-time sync, Expo React Native mobile app, and a tool-calling LIFE AI assistant.',
+      repo: 'https://github.com/seamslamshemanto/LIFEOS',
+      liveUrl: 'http://localhost:5173',
+      liveLabel: 'Launch LIFEOS →'
+    },
+    {
       id: 'polycompile',
       title: 'PolyCompile — Compiler Studio',
       category: ['c-cpp', 'java', 'javascript'],
@@ -41,6 +54,17 @@
       repo: 'https://github.com/seamslamshemanto/TearDown',
       liveUrl: 'teardown.html',
       liveLabel: 'Play Game →'
+    },
+    {
+      id: 'lifeos',
+      title: 'LIFEOS — Personal Life OS',
+      category: 'javascript',
+      lang: 'TypeScript · Full-Stack',
+      year: '2026',
+      summary: 'AI-powered cross-platform Personal Life Operating System with tasks, smart calendar, finance, habits, notes, and LIFE AI.',
+      tags: ['TypeScript', 'React', 'NestJS', 'Prisma'],
+      details: 'Turborepo monorepo combining a NestJS REST + WebSocket API with LIFE AI tool-calling, a React + Vite + Tailwind web app, an Expo React Native mobile app, shared Zod/TypeScript packages, and a PostgreSQL/Prisma schema.',
+      repo: 'https://github.com/seamslamshemanto/LIFEOS'
     },
     {
       id: 'minishell',

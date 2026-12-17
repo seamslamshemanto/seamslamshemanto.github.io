@@ -32,7 +32,7 @@
     {
       id: 'teardown',
       title: 'TearDown Protocol — 3D Demolition',
-      category: 'javascript',
+      category: ['javascript', 'games'],
       lang: 'Three.js · JS',
       year: '2026',
       summary: 'First-person 3D WebGL urban demolition and parkour sandbox set in a procedural 72-block mega-city.',

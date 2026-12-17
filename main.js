@@ -26,7 +26,21 @@
       tags: ['C', 'Flex/Bison', 'Java', 'JavaScript'],
       details: 'Features a multi-phase compiler backend in C, Flex (lexer.l), and Bison/Yacc (parser.y) covering lexing, AST parsing, semantic analysis, symbol tables, three-address code (TAC), optimization, and code generation, paired with a Java HTTP server (CompilerServer.java) and a browser-based Compiler Studio UI.',
       repo: 'https://github.com/seamslamshemanto/Compiler',
-      liveUrl: 'compiler/index.html'
+      liveUrl: 'compiler/index.html',
+      liveLabel: 'Launch Compiler →'
+    },
+    {
+      id: 'teardown',
+      title: 'TearDown Protocol — 3D Demolition',
+      category: 'javascript',
+      lang: 'Three.js · JS',
+      year: '2026',
+      summary: 'First-person 3D WebGL urban demolition and parkour sandbox set in a procedural 72-block mega-city.',
+      tags: ['Three.js', 'WebGL', 'JavaScript', 'Web Audio'],
+      details: 'Built with Three.js r128, HTML5 2D Canvas tactical radar, and Web Audio API. Features 4 city presets, 8 building types, 7 weapons/tools, jetpack, grappling hook, Chrono bullet-time, and localStorage career progression.',
+      repo: 'https://github.com/seamslamshemanto/TearDown',
+      liveUrl: 'teardown.html',
+      liveLabel: 'Play Game →'
     },
     {
       id: 'minishell',
@@ -295,7 +309,7 @@
             ${p.tags.map((t) => `<span>${t}</span>`).join('')}
           </div>
           <div class="project-actions-row">
-            <span class="project-link">${p.liveUrl ? 'Launch Compiler →' : 'View Details →'}</span>
+            <span class="project-link">${p.liveLabel || (p.liveUrl ? 'Launch App →' : 'View Details →')}</span>
             ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="project-direct-link">GitHub →</a>` : ''}
           </div>
         </div>

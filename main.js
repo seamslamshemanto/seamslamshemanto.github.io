@@ -64,7 +64,9 @@
       summary: 'AI-powered cross-platform Personal Life Operating System with tasks, smart calendar, finance, habits, notes, and LIFE AI.',
       tags: ['TypeScript', 'React', 'NestJS', 'Prisma'],
       details: 'Turborepo monorepo combining a NestJS REST + WebSocket API with LIFE AI tool-calling, a React + Vite + Tailwind web app, an Expo React Native mobile app, shared Zod/TypeScript packages, and a PostgreSQL/Prisma schema.',
-      repo: 'https://github.com/seamslamshemanto/LIFEOS'
+      repo: 'https://github.com/seamslamshemanto/LIFEOS',
+      liveUrl: 'lifeos/index.html',
+      liveLabel: 'Launch LIFEOS →'
     },
     {
       id: 'minishell',

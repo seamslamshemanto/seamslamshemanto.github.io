@@ -335,7 +335,7 @@
             ${p.tags.map((t) => `<span>${t}</span>`).join('')}
           </div>
           <div class="project-actions-row">
-            <span class="project-link">${p.liveLabel || (p.liveUrl ? 'Launch App →' : 'View Details →')}</span>
+            ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-link">${p.liveLabel || 'Launch App →'}</a>` : '<span class="project-link">View Details →</span>'}
             ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="project-direct-link">GitHub →</a>` : ''}
           </div>
         </div>
@@ -361,7 +361,7 @@
     const project = PROJECTS.find((p) => p.id === card.dataset.id);
     if (!project) return;
     if (project.liveUrl) {
-      window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
+      window.location.assign(project.liveUrl);
       return;
     }
     projectModalBody.innerHTML = `

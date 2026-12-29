@@ -67,66 +67,6 @@
       repo: 'https://github.com/seamslamshemanto/LIFEOS',
       liveUrl: 'lifeos/index.html',
       liveLabel: 'Launch LIFEOS →'
-    },
-    {
-      id: 'minishell',
-      title: 'POSIX MiniShell',
-      category: 'c-cpp',
-      lang: 'C',
-      year: '2026',
-      summary: 'Lightweight Unix-like command interpreter supporting pipelines, I/O redirection, and background jobs.',
-      tags: ['C', 'POSIX', 'fork/exec', 'Signals'],
-      details: 'Built using low-level system calls (fork, execvp, pipe, dup2, waitpid). Handles SIGINT/SIGTSTP cleanly and parses multi-stage pipelines without memory leaks.'
-    },
-    {
-      id: 'graph-studio',
-      title: 'GraphAlgo Benchmark',
-      category: 'c-cpp',
-      lang: 'C++',
-      year: '2026',
-      summary: 'High-performance C++20 suite benchmarking Dijkstra, Bellman-Ford, and Kruskal MST on sparse and dense graphs.',
-      tags: ['C++20', 'STL', 'Algorithms', 'Graphs'],
-      details: 'Implements custom adjacency lists, priority queues, and Disjoint Set Union (DSU) with path compression to compare asymptotic and cache performance.'
-    },
-    {
-      id: 'academic-portal',
-      title: 'Academic Course Portal',
-      category: 'java',
-      lang: 'Java',
-      year: '2025',
-      summary: 'Object-oriented student course registration, attendance tracker, and CGPA calculator tailored for CSE.',
-      tags: ['Java', 'OOP', 'JDBC', 'SQL'],
-      details: 'Architected with MVC separation, DAO pattern, and role-based access for students and faculty, including automated semester GPA reports.'
-    },
-    {
-      id: 'netsniff',
-      title: 'PacketLens CLI',
-      category: 'python',
-      lang: 'Python',
-      year: '2026',
-      summary: 'Network traffic inspector and protocol summary utility built for Computer Networks laboratory analysis.',
-      tags: ['Python', 'Sockets', 'TCP/IP', 'CLI'],
-      details: 'Captures and summarizes TCP, UDP, and DNS packet headers, computes bandwidth statistics, and exports structured JSON and CSV reports.'
-    },
-    {
-      id: 'devboard',
-      title: 'DevBoard Workspace',
-      category: 'javascript',
-      lang: 'JavaScript',
-      year: '2026',
-      summary: 'Interactive Kanban and focus-timer dashboard with local-first persistence and keyboard navigation.',
-      tags: ['JavaScript', 'ES6+', 'LocalStorage', 'CSS Grid'],
-      details: 'Zero-dependency single-page application featuring drag-and-drop task cards, live search, dark/light theme sync, and a built-in focus timer.'
-    },
-    {
-      id: 'smart-notes',
-      title: 'AlgoCards Flashcards',
-      category: 'python',
-      lang: 'Python + JS',
-      year: '2025',
-      summary: 'Spaced-repetition study application for CSE interview preparation covering OS, DBMS, and DSA patterns.',
-      tags: ['Python', 'JavaScript', 'SM-2', 'REST'],
-      details: 'Uses a Python backend script to schedule review intervals with the SM-2 algorithm and a responsive JavaScript frontend for active recall.'
     }
   ];
 

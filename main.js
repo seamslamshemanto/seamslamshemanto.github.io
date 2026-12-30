@@ -54,6 +54,19 @@
       repo: 'https://github.com/seamslamshemanto/LIFEOS',
       liveUrl: 'lifeos/index.html',
       liveLabel: 'Launch LIFEOS →'
+    },
+    {
+      id: 'gym-assistant',
+      title: 'Gym Assistant — Fitness PWA & Android App',
+      category: 'javascript',
+      lang: 'JS · Firebase · PWA',
+      year: '2026',
+      summary: 'Beginner-friendly gym training assistant with Firebase Auth, Firestore sync, calculators, workout planner, charts, and standalone Android APK.',
+      tags: ['JavaScript', 'Firebase', 'PWA', 'Capacitor'],
+      details: 'Built with modular HTML/CSS/JavaScript, Firebase Authentication (Email/Password & Google Sign-In), per-user Cloud Firestore security rules, 7 fitness calculators, weekly workout planner with exercise swapping, PR detection, SVG progress charts, offline Service Worker, and a Capacitor Android build.',
+      repo: 'https://github.com/seamslamshemanto/gym-assistant',
+      liveUrl: 'https://gym-assistant-168b0.web.app',
+      liveLabel: 'Launch Gym Assistant →'
     }
   ];
 

@@ -27,7 +27,8 @@
       details: 'Features a multi-phase compiler backend in C, Flex (lexer.l), and Bison/Yacc (parser.y) covering lexing, AST parsing, semantic analysis, symbol tables, three-address code (TAC), optimization, and code generation, paired with a Java HTTP server (CompilerServer.java) and a browser-based Compiler Studio UI.',
       repo: 'https://github.com/seamslamshemanto/Compiler',
       liveUrl: 'compiler/index.html',
-      liveLabel: 'Launch Compiler →'
+      liveLabel: 'Launch Compiler →',
+      image: 'assets/projects/polycompile.png'
     },
     {
       id: 'teardown',
@@ -40,7 +41,8 @@
       details: 'Built with Three.js r128, HTML5 2D Canvas tactical radar, and Web Audio API. Features 4 city presets, 8 building types, 7 weapons/tools, jetpack, grappling hook, Chrono bullet-time, and localStorage career progression.',
       repo: 'https://github.com/seamslamshemanto/TearDown',
       liveUrl: 'teardown.html',
-      liveLabel: 'Play Game →'
+      liveLabel: 'Play Game →',
+      image: 'assets/projects/teardown.png'
     },
     {
       id: 'lifeos',
@@ -53,7 +55,8 @@
       details: 'Turborepo monorepo combining a NestJS REST + WebSocket API with LIFE AI tool-calling, a React + Vite + Tailwind web app, an Expo React Native mobile app, shared Zod/TypeScript packages, and a PostgreSQL/Prisma schema.',
       repo: 'https://github.com/seamslamshemanto/LIFEOS',
       liveUrl: 'lifeos/index.html',
-      liveLabel: 'Launch LIFEOS →'
+      liveLabel: 'Launch LIFEOS →',
+      image: 'assets/projects/lifeos.png'
     },
     {
       id: 'gym-assistant',
@@ -66,7 +69,8 @@
       details: 'Built with modular HTML/CSS/JavaScript, Firebase Authentication (Email/Password & Google Sign-In), per-user Cloud Firestore security rules, 7 fitness calculators, weekly workout planner with exercise swapping, PR detection, SVG progress charts, offline Service Worker, and a Capacitor Android build.',
       repo: 'https://github.com/seamslamshemanto/gym-assistant',
       liveUrl: 'https://gym-assistant-168b0.web.app',
-      liveLabel: 'Launch Gym Assistant →'
+      liveLabel: 'Launch Gym Assistant →',
+      image: 'assets/projects/gym-assistant.png'
     }
   ];
 
@@ -263,6 +267,7 @@
         (p, idx) => `
       <article class="project-card glass-card spotlight-card tilt-card" data-id="${p.id}" tabindex="0" style="animation: fadeUpCard 0.45s cubic-bezier(0.16,1,0.3,1) ${idx * 0.06}s both;">
         <div>
+          ${p.image ? `<div class="project-thumb"><img src="${p.image}" alt="${p.title} preview" loading="lazy" /></div>` : ''}
           <div class="project-top">
             <span class="project-lang">${p.lang}</span>
             <span class="project-year">${p.year}</span>

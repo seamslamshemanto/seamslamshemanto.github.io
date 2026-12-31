@@ -281,7 +281,10 @@
           </div>
           <div class="project-actions-row">
             ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-link">${p.liveLabel || 'Launch App →'}</a>` : '<span class="project-link">View Details →</span>'}
-            ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="project-direct-link">GitHub →</a>` : ''}
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="project-direct-link">GitHub →</a>` : ''}
+              ${p.repo ? `<a href="${p.repo}/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer" class="project-direct-link" download>Download ↓</a>` : ''}
+            </div>
           </div>
         </div>
       </article>
@@ -322,7 +325,7 @@
       <div class="project-tags">
         ${project.tags.map((t) => `<span>${t}</span>`).join('')}
       </div>
-      ${project.repo ? `<div style="margin-top:20px;"><a href="${project.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:10px 18px; font-size:0.86rem;">View on GitHub →</a></div>` : ''}
+      ${project.repo ? `<div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;"><a href="${project.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:10px 18px; font-size:0.86rem;">View on GitHub →</a><a href="${project.repo}/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:10px 18px; font-size:0.86rem;" download>Download ZIP ↓</a></div>` : ''}
     `;
     projectModal.classList.add('open');
   });

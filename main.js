@@ -71,6 +71,20 @@
       liveUrl: 'https://gym-assistant-168b0.web.app',
       liveLabel: 'Launch Gym Assistant →',
       image: 'assets/projects/gym-assistant.png'
+    },
+    {
+      id: 'velora',
+      title: 'VELORA — Luxury E-Commerce Platform',
+      category: 'javascript',
+      lang: 'Node.js · Express · SQLite',
+      year: '2026',
+      summary: 'Full-stack luxury editorial e-commerce storefront with server-side Admin Suite, Stripe Checkout, image uploads, and SQLite persistence.',
+      tags: ['Node.js', 'Express', 'SQLite', 'Stripe'],
+      details: 'Built with an editorial Alabaster & Champagne Gold design system, live search, category/price filtering, Quick-View modal, Cart & Wishlist drawers, promo codes, JWT-authenticated Admin Dashboard, Multer image uploads, Nodemailer order notifications, and Stripe Checkout integration.',
+      repo: 'https://github.com/seamslamshemanto/velora-ecommerce',
+      liveUrl: 'https://velora-store-ocba.onrender.com/',
+      liveLabel: 'Launch VELORA →',
+      image: 'assets/projects/velora.png'
     }
   ];
 
